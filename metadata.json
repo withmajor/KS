@@ -1,0 +1,5 @@
+{
+  "name": "복층유리",
+  "description": "A web application for viewing and managing KS inspection reports for quality control audits, designed for tablet use. It allows users to select report types, view data in a standardized format, and input measurements.",
+  "requestFramePermissions": []
+}
