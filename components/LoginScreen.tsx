@@ -18,15 +18,23 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [isOptionsLoading, setIsOptionsLoading] = useState(true);
 
   useEffect(() => {
-      // Load Product Options (Column C)
-      getLoginOptions().then(options => {
-          setProductOptions(options);
-          if (options.length > 0) {
-              setProduct(options[0]); // Default select first option
-          }
-          setIsOptionsLoading(false);
-      });
-  }, []);
+    const fetchOptions = async () => {
+        try {
+            const options = await getLoginOptions();
+            if (options && options.length > 0) {
+                setProductOptions(options);
+                setProduct(options[0]);
+            }
+        } catch (err) {
+            console.error("옵션을 불러오는데 실패했습니다:", err);
+            // API 실패 시 기본 옵션이라도 출력되게 설정
+            setProductOptions(['복층유리', '창호']); 
+        } finally {
+            setIsOptionsLoading(false);
+        }
+    };
+    fetchOptions();
+}, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
