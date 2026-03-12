@@ -157,4 +157,4 @@ export const getReportPdfUrl = (reportType: string): string => {
 
 export const TRANSCRIPT_EMBED_URL = getReportEmbedUrl(reportTypes.FLOAT_GLASS);
 
-export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxg2bpJAQbmDvntiZLX6K8qf2xOIXuxh-FaMaro2pniYHj1-600vsLCg4EWW6ZB1iOe/exec';
+export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4GaQIof2Bx5TpKaSmAh_ywBo3v8w8CTYgJMRPOTNAFWuFZUz37j-tLvlikOwTxFOB/exec';
