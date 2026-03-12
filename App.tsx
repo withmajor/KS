@@ -69,9 +69,9 @@ const App: React.FC = () => {
   };
 
   const renderContent = () => {
-    // return <LoginScreen onLoginSuccess={handleLoginSuccess} />; // 기존 코드 주석
-      return <div className="p-10 text-black">테스트 화면입니다. 이게 보이나요?</div>;
-    };
+    if (!isAuthenticated || page === 'login') {
+      return <LoginScreen onLoginSuccess={handleLoginSuccess} />;
+    }
 
     switch (page) {
       case 'mainMenu':
